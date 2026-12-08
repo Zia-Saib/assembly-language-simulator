@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>Assembly Language Simulator | RISC-V RV32I</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">A</span><span>Assembly Language <b>Simulator</b></span></a>
+    <div class="top-meta"><span class="live-dot"></span> RISC-V RV32I · Educational Simulator</div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">COMPUTER ARCHITECTURE PROJECT</p>
+        <h1>Understand assembly.<br><span>See every instruction work.</span></h1>
+        <p class="hero-copy">Write and execute a small set of RISC-V RV32I arithmetic instructions. Step through your program, inspect registers, and explore instruction fields.</p>
+        <div class="instruction-pills"><span>ADD</span><span>ADDI</span><span>SUB</span></div>
+      </div>
+      <div class="hero-chip" aria-hidden="true">
+        <div class="chip-core">RV32I</div><i class="pin p1"></i><i class="pin p2"></i><i class="pin p3"></i><i class="pin p4"></i>
+        <small>32-BIT ISA</small>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel editor-panel">
+        <div class="panel-heading">
+          <div><span class="step-label">01 / PROGRAM</span><h2>Assembly Editor</h2></div>
+          <button class="text-button" id="loadExample">Load example</button>
+        </div>
+        <div class="editor-wrap">
+          <div class="line-numbers" id="lineNumbers">1<br>2<br>3<br>4<br>5</div>
+          <textarea id="code" spellcheck="false" aria-label="Assembly code editor" autocapitalize="off">ADDI x5, x0, 10
+ADDI x6, x0, 20
+ADD  x7, x5, x6
+SUB  x8, x6, x5
+ADDI x9, x7, -5</textarea>
+        </div>
+        <div class="editor-hint"><span>Tip: use # for comments. Register names: x0–x31.</span><span id="instructionCount">5 instructions</span></div>
+        <div class="controls">
+          <button class="btn btn-primary" id="runBtn"><span>▶</span> Run program</button>
+          <button class="btn btn-secondary" id="stepBtn">Step</button>
+          <button class="btn btn-secondary" id="resetBtn">↺ Reset</button>
+        </div>
+        <div class="status" id="status" role="status">Ready. Run the program or execute one instruction at a time.</div>
+      </div>
+
+      <div class="panel register-panel">
+        <div class="panel-heading">
+          <div><span class="step-label">02 / CPU STATE</span><h2>Register File</h2></div>
+          <span class="small-tag">32 × 32-bit</span>
+        </div>
+        <div class="register-summary">
+          <div><span>PROGRAM COUNTER</span><strong id="pcValue">0</strong></div>
+          <div><span>EXECUTED</span><strong id="executedValue">0 <small>/ 5</small></strong></div>
+        </div>
+        <div class="register-grid" id="registerGrid"></div>
+        <p class="register-note"><b>x0</b> is hardwired to zero. Its value never changes.</p>
+      </div>
+    </section>
+
+    <section class="lower-grid">
+      <div class="panel">
+        <div class="panel-heading">
+          <div><span class="step-label">03 / INSTRUCTION</span><h2>Instruction Breakdown</h2></div>
+          <span class="small-tag" id="formatTag">Waiting</span>
+        </div>
+        <div class="selected-instruction" id="selectedInstruction">Select Step or Run to inspect an instruction.</div>
+        <div class="field-grid" id="fieldGrid">
+          <div class="field"><span>OPCODE</span><b>—</b><small>Instruction type</small></div>
+          <div class="field"><span>DESTINATION (rd)</span><b>—</b><small>Result register</small></div>
+          <div class="field"><span>SOURCE 1 (rs1)</span><b>—</b><small>First input</small></div>
+          <div class="field"><span>SOURCE 2 / IMM</span><b>—</b><small>Second input</small></div>
+        </div>
+        <p class="explanation" id="explanation">The breakdown will show the fields used by the current instruction.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading">
+          <div><span class="step-label">04 / EXECUTION TRACE</span><h2>Output Console</h2></div>
+          <button class="text-button" id="clearLog">Clear</button>
+        </div>
+        <div class="console" id="console" aria-live="polite"><div class="console-muted">Your execution history will appear here.</div></div>
+      </div>
+    </section>
+
+    <section class="reference">
+      <div class="reference-heading"><span class="step-label">QUICK REFERENCE</span><h2>Three instructions. One simple ISA.</h2></div>
+      <div class="instruction-cards">
+        <article><span class="op op-add">ADD</span><h3>Register addition</h3><code>ADD rd, rs1, rs2</code><p>Stores rs1 + rs2 in rd. Uses the R-type format.</p><b>Opcode: 0110011</b></article>
+        <article><span class="op op-addi">ADDI</span><h3>Add immediate</h3><code>ADDI rd, rs1, imm</code><p>Adds a signed constant to rs1. Uses the I-type format.</p><b>Opcode: 0010011</b></article>
+        <article><span class="op op-sub">SUB</span><h3>Register subtraction</h3><code>SUB rd, rs1, rs2</code><p>Stores rs1 − rs2 in rd. Uses the R-type format.</p><b>Opcode: 0110011</b></article>
+      </div>
+    </section>
+
+    <footer><span>Assembly Language Simulator</span><span>Built for learning RISC-V RV32I · ADD / ADDI / SUB</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
